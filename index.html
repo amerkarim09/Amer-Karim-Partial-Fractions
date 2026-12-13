@@ -75,6 +75,7 @@ function table(el, pairs){
   el.innerHTML = h + '</table>';
 }
 function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
+function timesAr(n){ if (n === 1) return 'مرة واحدة'; if (n === 2) return 'مرتين'; return 'يتكرر ' + n + ' مرات'; }
 
 $('btnPF').onclick = function(){
   var r = PFLib.decompose(String($('pnum').value), String($('pden').value));
@@ -88,7 +89,7 @@ $('btnPF').onclick = function(){
     var t = r.terms[i];
     if (t.kind === 'linear') rows.push(['معامل <span class="ltr">1/(' + (t.root === 0 ? 'x' : (t.root > 0 ? 'x − ' + PFLib.rat(t.root) : 'x + ' + PFLib.rat(-t.root))) + ')' + (t.power > 1 ? '^' + t.power : '') + '</span>', PFLib.rat(t.coef)]);
   }
-  rows.push(['التحقق: الضرب رجوعًا يعطي البسط نفسه', r.worstError < 1e-8 ? '<span style="color:#4ade80">نعم، بفرق أقل من ' + r.worstError.toExponential(1) + '</span>' : '<span style="color:#ff8a8a">لا</span>']);
+  rows.push(['التحقق: الضرب رجوعًا يعطي البسط نفسه', r.worstError === 0 ? '<span style="color:#4ade80">نعم، مطابق تمامًا</span>' : (r.worstError < 1e-8 ? '<span style="color:#4ade80">نعم، بفرق أقل من ' + r.worstError.toExponential(1) + '</span>' : '<span style="color:#ff8a8a">لا</span>')]);
   table($('outPF'), rows);
 };
 $('btnRoots').onclick = function(){
@@ -96,7 +97,7 @@ $('btnRoots').onclick = function(){
   if (!r.ok) { fail($('outRoots'), r.reason); return; }
   var rows = [['كثيرة الحدود', r.text]];
   if (!r.roots.length) rows.push(['الجذور الصحيحة', 'لا يوجد']);
-  for (var i = 0; i < r.roots.length; i++) rows.push(['الجذر <span class="ltr">x = ' + PFLib.rat(r.roots[i].root) + '</span>', 'يتكرر ' + r.roots[i].mult + ' مرة']);
+  for (var i = 0; i < r.roots.length; i++) rows.push(['الجذر <span class="ltr">x = ' + PFLib.rat(r.roots[i].root) + '</span>', timesAr(r.roots[i].mult)]);
   if (r.rest.length > 2) rows.push(['الباقي', PFLib.polyText(r.rest) + ' (بلا عوامل بسيطة)']);
   else if (r.rest.length === 1) rows.push(['الباقي', 'ثابت']);
   table($('outRoots'), rows);
