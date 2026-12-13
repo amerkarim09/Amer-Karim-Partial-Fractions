@@ -82,14 +82,14 @@
   function rationalRoots(c) {
     var ints = [], i, j;
     for (i = 0; i < c.length; i++) {
-      if (Math.abs(c[i] - Math.round(c[i])) > 1e-9) return { ok: false, reason: 'The coefficients must be whole numbers for this tool to factor the denominator.' };
+      if (Math.abs(c[i] - Math.round(c[i])) > 1e-9) return { ok: false, reason: 'معاملات المقام يجب أن تكون أعدادًا صحيحة حتى تحلله الأداة.' };
       ints.push(Math.round(c[i]));
     }
     ints = trim(ints).map(function (v) { return Math.round(v); });
     var zeroMult = 0;
     while (ints.length > 1 && ints[0] === 0) { ints.shift(); zeroMult++; }
     var lead = ints[ints.length - 1], cons = ints[0];
-    if (lead === 0) return { ok: false, reason: 'The leading coefficient cannot be zero.' };
+    if (lead === 0) return { ok: false, reason: 'المعامل الرئيسي لا يكون صفرًا.' };
     var ps = divisors(cons), qs = divisors(lead), cands = [], found = [];
     for (i = 0; i < ps.length; i++) {
       for (j = 0; j < qs.length; j++) {
@@ -157,13 +157,13 @@
 
   function decompose(numText, denText) {
     var num = parsePoly(numText), den = parsePoly(denText);
-    if (!num) return { ok: false, reason: 'Cannot read the numerator. Write it like 2x + 3 or x^2 - 1.' };
-    if (!den) return { ok: false, reason: 'Cannot read the denominator. Write it like x^2 - 3x + 2.' };
-    if (den.length < 2) return { ok: false, reason: 'The denominator must contain x.' };
-    if (num.length >= den.length) return { ok: false, reason: 'Improper fraction: the top is the same degree as the bottom or higher. Divide first, then split what is left over.' };
+    if (!num) return { ok: false, reason: 'لا يمكن قراءة البسط. اكتبه مثل 2x + 3 أو x^2 - 1.' };
+    if (!den) return { ok: false, reason: 'لا يمكن قراءة المقام. اكتبه مثل x^2 - 3x + 2.' };
+    if (den.length < 2) return { ok: false, reason: 'المقام يجب أن يحتوي على x.' };
+    if (num.length >= den.length) return { ok: false, reason: 'كسر غير حقيقي: درجة البسط مساوية لدرجة المقام أو أعلى. اقسم أولًا ثم افصل الباقي.' };
     var fact = rationalRoots(den);
     if (!fact.ok) return { ok: false, reason: fact.reason };
-    if (!fact.roots.length) return { ok: false, reason: 'This denominator has no whole-number or simple-fraction roots, so it cannot be split into simple factors here.' };
+    if (!fact.roots.length) return { ok: false, reason: 'هذا المقام ليس له جذور صحيحة أو كسور بسيطة، فلا يمكن تحليله إلى عوامل بسيطة هنا.' };
     // keep the two polynomials exactly as typed, for the page to print back
     var numInput = num.slice(), denInput = den.slice();
     // work with the denominator made monic, and divide the top by its leading number too
@@ -174,8 +174,8 @@
     }
     rest = trim(rest);
     num = num.map(function (v) { return v / lead; });
-    if (rest.length === 2) return { ok: false, reason: 'One factor of the denominator has a root that is not a whole number or a simple fraction, so this tool cannot split it.' };
-    if (rest.length > 3) return { ok: false, reason: 'What is left of the denominator is a cubic or higher, so this tool cannot split it.' };
+    if (rest.length === 2) return { ok: false, reason: 'أحد عوامل المقام جذره ليس عددًا صحيحًا ولا كسرًا بسيطًا، فلا تستطيع الأداة فصله.' };
+    if (rest.length > 3) return { ok: false, reason: 'الباقي من المقام من الدرجة الثالثة أو أعلى، فلا تستطيع الأداة فصله.' };
 
     var groups = fact.roots.map(function (r) { return { root: r.root, mult: r.mult }; });
     var quad = rest.length === 3 ? rest : null;
@@ -213,7 +213,7 @@
       rhs.push(num[i] || 0);
     }
     var sol = gauss(A, rhs);
-    if (!sol) return { ok: false, reason: 'This split has no single solution. Check the denominator is written correctly.' };
+    if (!sol) return { ok: false, reason: 'هذا الفصل ليس له حل واحد. تحقق من كتابة المقام.' };
 
     var rebuilt = [0], terms = [];
     for (i = 0; i < n; i++) {
@@ -284,7 +284,7 @@
 
   function roots(text) {
     var c = parsePoly(text);
-    if (!c) return { ok: false, reason: 'Cannot read that polynomial.' };
+    if (!c) return { ok: false, reason: 'لا يمكن قراءة كثيرة الحدود هذه.' };
     var f = rationalRoots(c);
     if (!f.ok) return { ok: false, reason: f.reason };
     return { ok: true, roots: f.roots, rest: f.rest, text: polyText(c) };

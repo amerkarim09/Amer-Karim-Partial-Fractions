@@ -5,6 +5,9 @@ fractions, and factors the denominator first so the split can be read off.
 
 Live page: <https://amerkarim09.github.io/Amer-Karim-Partial-Fractions/>
 
+The page is Arabic throughout: heading, labels, hints, card captions and every refusal message.
+Only the algebra itself stays Latin, inside left-to-right spans.
+
 ## What it does
 
 Type a numerator and a denominator the way you write them, for example `2x + 3`

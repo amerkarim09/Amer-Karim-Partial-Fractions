@@ -89,7 +89,7 @@ test("refusals say why", () => {
   assert.equal(P.decompose("x", "x^2").ok, true, "x / x^2 is proper and is just 1/x");
   assert.equal(P.decompose("x^3", "x^2").ok, false, "improper");
   assert.equal(P.decompose("x", "5").ok, false, "the denominator has no x");
-  assert.match(P.decompose("x", "x^2 + 1").reason, /no whole-number or simple-fraction roots/);
+  assert.match(P.decompose("x", "x^2 + 1").reason, /ليس له جذور صحيحة أو كسور بسيطة/);
 });
 
 test("the fraction is printed back exactly as it was typed", () => {
